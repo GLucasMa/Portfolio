@@ -4,7 +4,7 @@ const Projects = () => {
   const projects = [
     {
       "title": "Proyecto Club de Remo",
-      "description": "Aplicación web full-stack para la gestión de socios y pagos en un club de remo. Desarrollada con Angular para el frontend y Node.js con NestJS para el backend, utilizando MySQL con TypeORM como ORM.",
+      "description": "(ADVERTENCIA: Para utilizar la Demo, debes esperar y recargar la página) Aplicación web full-stack para la gestión de socios y pagos en un club de remo. Desarrollada con Angular para el frontend y Node.js con NestJS para el backend, utilizando MySQL con TypeORM como ORM. Puedes ingresar como: 7, John Doe, 12345678",
       "media": "/ClubDeRemo-Tablero.mp4",
       "type": "video",
       "github": "https://github.com/ClubdeRemo/Tesis",
@@ -12,14 +12,14 @@ const Projects = () => {
       "tags": ["Angular", "Node.js", "NestJS", "MySQL", "TypeORM"]
     },
     {
-      title: 'Calculadora',
-      description: 'De mis primeros proyectos, realizado en 2023, una calculadora hecha con Python / Tkinter',
-      media: '/calculadora.png',
+      title: 'Tarjeta de Foccaceria',
+      description: 'Tarjeta de fidelidad o de club para juntar sellos a medida que se realizan las compras Para ingresar: John Doe, 12345678, o bien puedes crearte un usuario',
+      media: '/RANCHAR LOGO.png',
       type: 'image',
-      github: 'https://github.com/GLucasMa/Calculadora_tkinter',
-      demo: 'https://replit.com/@lucasgut3001/Calculadoratkinter',
+      github: 'https://github.com/GLucasMa/focacceria-card',
+      demo: 'https://ranchar.com.ar/',
       tags: ['Python', 'Tkinter'],
-      help: 'Haz clic en "Demo" para acceder a la calculadora, la cual he subido a Replit. Una vez allí, solo presiona "Run" para ejecutar la aplicación y ver cómo funciona.'
+      help: ''
     },
     {
       title: 'Patitas',
@@ -29,6 +29,16 @@ const Projects = () => {
       github: 'https://github.com/GLucasMa/Patitas',
       demo: '',
       tags: ['Node.js', 'Angular', 'NestJS']
+    },
+        {
+      title: 'Calculadora',
+      description: 'De mis primeros proyectos, realizado en 2023, una calculadora hecha con Python / Tkinter',
+      media: '/calculadora.png',
+      type: 'image',
+      github: 'https://github.com/GLucasMa/Calculadora_tkinter',
+      demo: 'https://replit.com/@lucasgut3001/Calculadoratkinter',
+      tags: ['Python', 'Tkinter'],
+      help: 'Haz clic en "Demo" para acceder a la calculadora, la cual he subido a Replit. Una vez allí, solo presiona "Run" para ejecutar la aplicación y ver cómo funciona.'
     }
   ];
 
@@ -47,9 +57,9 @@ const Projects = () => {
                 </video>
               ) : (
                 <img 
-                  src={project.media} 
-                  alt={project.title}
-                  className="w-full h-48 object-cover"
+                src={project.media} 
+                alt={project.title}
+                className={`w-full h-48 ${project.title === 'Tarjeta de Foccaceria' ? 'object-contain p-6' : 'object-cover'}`}
                 />
               )}
 

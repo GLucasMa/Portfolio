@@ -2,7 +2,7 @@
 const Skills = () => {
   const skills = [
     { category: 'Frontend', items: ['React', 'TypeScript', 'Next.js', 'Angular', 'Tailwind CSS', 'CSS', 'HTML'] },
-    { category: 'Backend', items: ['Node.js', 'NestJS', 'Express.js', 'REST APIs', 'Python'] },
+    { category: 'Backend', items: ['Node.js', 'NestJS', 'Express.js', 'REST APIs', 'Python, C++'] },
     { category: 'Databases', items: ['MySQL'] },
     { category: 'DevOps', items: ['CI/CD', 'Docker'] },
     { category: 'Tools', items: ['Git', 'VS Code', 'Figma', 'Trello', 'ThunderClient / Postman'] },
