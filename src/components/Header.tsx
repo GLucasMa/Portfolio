@@ -1,21 +1,23 @@
 import React from 'react';
 import { Menu, X, Github, Linkedin, Mail } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const { t } = useLanguage();
 
   return (
     <header className="fixed w-full bg-white/80 backdrop-blur-sm z-50 shadow-sm">
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
-          <a href="#home" className="text-2xl font-bold text-gray-800">Portfolio</a>
-          
+          <a href="#home" className="text-2xl font-bold text-gray-800">{t.header.brand}</a>
+
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">
-            <a href="#about" className="text-gray-600 hover:text-gray-900">Conóceme</a>
-            <a href="#skills" className="text-gray-600 hover:text-gray-900">Habilidades</a>
-            <a href="#projects" className="text-gray-600 hover:text-gray-900">Projectos</a>
-            <a href="#contact" className="text-gray-600 hover:text-gray-900">Contacto</a>
+            <a href="#about" className="text-gray-600 hover:text-gray-900">{t.header.nav.about}</a>
+            <a href="#skills" className="text-gray-600 hover:text-gray-900">{t.header.nav.skills}</a>
+            <a href="#projects" className="text-gray-600 hover:text-gray-900">{t.header.nav.projects}</a>
+            <a href="#contact" className="text-gray-600 hover:text-gray-900">{t.header.nav.contact}</a>
           </nav>
 
           {/* Social Links */}
@@ -44,10 +46,10 @@ const Header = () => {
         {isMenuOpen && (
           <div className="md:hidden">
             <nav className="flex flex-col space-y-4 mt-4">
-              <a href="#about" className="text-gray-600 hover:text-gray-900">About</a>
-              <a href="#skills" className="text-gray-600 hover:text-gray-900">Skills</a>
-              <a href="#projects" className="text-gray-600 hover:text-gray-900">Projects</a>
-              <a href="#contact" className="text-gray-600 hover:text-gray-900">Contact</a>
+              <a href="#about" className="text-gray-600 hover:text-gray-900">{t.header.nav.about}</a>
+              <a href="#skills" className="text-gray-600 hover:text-gray-900">{t.header.nav.skills}</a>
+              <a href="#projects" className="text-gray-600 hover:text-gray-900">{t.header.nav.projects}</a>
+              <a href="#contact" className="text-gray-600 hover:text-gray-900">{t.header.nav.contact}</a>
             </nav>
           </div>
         )}

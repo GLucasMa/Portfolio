@@ -6,8 +6,11 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import ScrollZoomSection from './components/ScrollZoomSection';
+import { useLanguage } from './context/LanguageContext';
 
 function App() {
+  const { t } = useLanguage();
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
@@ -28,7 +31,7 @@ function App() {
       </main>
       <footer className="bg-gray-900 text-white py-8">
         <div className="container mx-auto px-4 text-center">
-          <p>&copy; {new Date().getFullYear()} Lucas Gutierrez. Todos los derechos reservados.</p>
+          <p>&copy; {new Date().getFullYear()} Lucas Gutierrez. {t.footer.rights}</p>
         </div>
       </footer>
     </div>

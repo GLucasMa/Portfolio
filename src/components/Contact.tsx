@@ -1,9 +1,11 @@
 import { Mail, Phone, MapPin } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { useRef } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 const Contact = () => {
   const formRef = useRef<HTMLFormElement | null>(null);
+  const { t } = useLanguage();
 
   const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -18,11 +20,11 @@ const Contact = () => {
       .sendForm('service_xc9ycdz', 'template_4xnrtut', formRef.current, '5eFWMauzBYWcn7_6e')
       .then(
         () => {
-          alert('Mensaje enviado correctamente!');
+          alert(t.contact.alerts.success);
           formRef.current?.reset();
         },
         (error) => {
-          alert('Ocurrió un error al enviar el mensaje.');
+          alert(t.contact.alerts.error);
           console.error(error);
         }
       );
@@ -31,11 +33,11 @@ const Contact = () => {
   return (
     <section id="contact" className="py-20 bg-gray-50">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-12">Ponte en contacto</h2>
+        <h2 className="text-3xl font-bold text-center mb-12">{t.contact.title}</h2>
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-              <h3 className="text-xl font-semibold mb-4">Información de contacto</h3>
+              <h3 className="text-xl font-semibold mb-4">{t.contact.infoTitle}</h3>
               <div className="space-y-4">
                 <div className="flex items-center">
                   <Mail className="w-5 h-5 text-Teal mr-3" />
@@ -47,7 +49,7 @@ const Contact = () => {
                 </div>
                 <div className="flex items-center">
                   <MapPin className="w-5 h-5 text-Teal mr-3" />
-                  <span className="text-gray-600">Villa Carlos Paz, Córdoba, AR</span>
+                  <span className="text-gray-600">{t.contact.location}</span>
                 </div>
               </div>
             </div>
@@ -55,7 +57,7 @@ const Contact = () => {
               <form ref={formRef} onSubmit={sendEmail} className="space-y-4">
                 <div>
                   <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
-                    Asunto
+                    {t.contact.form.subject}
                   </label>
                   <input
                     type="text"
@@ -67,7 +69,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-                    Nombre
+                    {t.contact.form.name}
                   </label>
                   <input
                     type="text"
@@ -79,7 +81,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                    Email
+                    {t.contact.form.email}
                   </label>
                   <input
                     type="email"
@@ -91,7 +93,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
-                    Mensaje
+                    {t.contact.form.message}
                   </label>
                   <textarea
                     id="message"
@@ -109,7 +111,7 @@ const Contact = () => {
                   type="submit"
                   className="w-full bg-teal-600 text-white px-6 py-3 rounded-md hover:bg-teal-700 transition-colors"
                 >
-                  Enviar Mensaje
+                  {t.contact.form.submit}
                 </button>
               </form>
             </div>
