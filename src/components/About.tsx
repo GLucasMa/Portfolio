@@ -22,6 +22,16 @@ const About = () => {
               <p className="text-gray-600">
                 {t.about.paragraph}
               </p>
+              <dl className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {t.about.facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      {fact.label}
+                    </dt>
+                    <dd className="text-gray-800">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
 
             </div>
           </div>

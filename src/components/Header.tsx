@@ -14,6 +14,7 @@ const Header = () => {
 
   const navLinks = [
     { href: '#about', label: t.header.nav.about },
+    { href: '#experience', label: t.header.nav.experience },
     { href: '#skills', label: t.header.nav.skills },
     { href: '#projects', label: t.header.nav.projects },
     { href: '#contact', label: t.header.nav.contact },

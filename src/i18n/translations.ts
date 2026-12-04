@@ -1,5 +1,14 @@
 export type Language = 'es' | 'en';
 
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  bullets: string[];
+  tags: string[];
+}
+
 export interface ProjectContent {
   title: string;
   description: string;
@@ -51,6 +60,7 @@ export interface LanguageContent {
     brand: string;
     nav: {
       about: string;
+      experience: string;
       skills: string;
       projects: string;
       contact: string;
@@ -75,9 +85,24 @@ export interface LanguageContent {
     title: string;
     photoAlt: string;
     paragraph: string;
+    facts: { label: string; value: string }[];
+  };
+  experience: {
+    title: string;
+    items: ExperienceItem[];
+    note: string;
+    educationTitle: string;
+    education: {
+      degree: string;
+      institution: string;
+      period: string;
+      status: string;
+      details: string[];
+    };
   };
   skills: {
     title: string;
+    qa: { category: string; items: string[] };
   };
   projects: {
     title: string;
@@ -112,12 +137,13 @@ export const translations: Record<Language, LanguageContent> = {
     meta: {
       title: 'Lucas Gutierrez | Desarrollador Web Full Stack',
       description:
-        'Portfolio de Lucas Gutierrez, desarrollador web Full Stack: proyectos con Angular, NestJS, Node.js y React.',
+        'Portfolio de Lucas Gutierrez, desarrollador Full Stack con background en QA: Angular, TypeScript, NestJS y Node.js.',
     },
     header: {
       brand: 'Portfolio',
       nav: {
         about: 'Conóceme',
+        experience: 'Experiencia',
         skills: 'Habilidades',
         projects: 'Proyectos',
         contact: 'Contacto',
@@ -141,11 +167,84 @@ export const translations: Record<Language, LanguageContent> = {
     about: {
       title: 'Sobre mí',
       photoAlt: 'Foto de Lucas Gutierrez',
+      facts: [
+        { label: 'Ubicación', value: 'Villa Carlos Paz, Córdoba, Argentina' },
+        { label: 'Inglés', value: 'Competencia profesional completa' },
+        { label: 'Disponibilidad', value: 'Remoto, híbrido o presencial (Villa Carlos Paz)' },
+        { label: 'Formación', value: 'Técnico Superior en Desarrollo de Software (graduado)' },
+      ],
       paragraph:
         'Me gusta transformar ideas en soluciones digitales funcionales y bien diseñadas. Como desarrollador web, me enfoco en crear aplicaciones que sean intuitivas, eficientes y atractivas para el usuario. Cada proyecto es una oportunidad para mejorar y encontrar el equilibrio entre creatividad y rendimiento técnico. Disfruto enfrentar nuevos retos y aprender tecnologías que aporten valor real a los proyectos en los que participo. Mi objetivo es simple: desarrollar soluciones que cumplan su propósito de manera efectiva y bien ejecutada. Deseo aprender de cada proyecto y seguir creciendo, contribuyendo al desarrollo y evolución de esta apasionante área de la tecnología.',
     },
+    experience: {
+      title: 'Experiencia',
+      items: [
+        {
+          role: 'QA Engineer – Telecom & Production',
+          company: 'HiQual',
+          period: 'Ago. 2025 – Actualidad',
+          location: 'Villa Carlos Paz, Córdoba · Presencial',
+          bullets: [
+            'Validación y testeo de nuevas tecnologías aplicadas a mediciones en la infraestructura de telecomunicaciones y en procesos de producción.',
+            'Pruebas de carga y rendimiento en entornos de alta demanda de dispositivos, detectando y corrigiendo fallas.',
+            'Documentación de procesos para asegurar escalabilidad y trazabilidad.',
+            'Colaboración directa con equipos de desarrollo para la detección temprana de bugs y la optimización de flujos operativos.',
+            'Participación en modelos de filtrado de datos y otros modelos que agilizaron cargas de trabajo.',
+          ],
+          tags: ['Python', 'Arduino', 'Node.js', 'Node-RED'],
+        },
+        {
+          role: 'Software Developer (Freelance)',
+          company: 'Autónomo · Ranchar',
+          period: 'Abr. 2026',
+          location: 'Villa Carlos Paz, Córdoba · Remoto',
+          bullets: [
+            'Relevé las necesidades de una focacceria local y desarrollé su página web de tarjeta de fidelidad.',
+            'Creada con HTML, CSS y JS y una base de datos en Firebase, que le permite al cliente contar con un flujo de datos de sus compradores para publicidad.',
+          ],
+          tags: ['HTML', 'CSS', 'JavaScript', 'Firebase'],
+        },
+        {
+          role: 'Team Lead – Full Stack Developer',
+          company: 'Proyecto independiente – Club de Remo App',
+          period: 'Mar. 2024 – Nov. 2024',
+          location: 'Villa Carlos Paz, Córdoba · Híbrido',
+          bullets: [
+            'Lideré un equipo de tres desarrolladores para crear una aplicación web de gestión para un club de remo local: usuarios, historial de pagos y préstamos de materiales.',
+            'Coordinación del equipo y planificación de funcionalidades.',
+            'Arquitectura full stack con Angular (frontend) y NestJS (backend), con base de datos relacional en MySQL y TypeORM.',
+            'Flujos diferenciados para usuarios y administradores, con validaciones y autenticación.',
+            'Comunicación con el cliente final para validar requisitos y entregar avances iterativos.',
+            'Demo funcional terminada; en etapa de negociación con el cliente para su puesta en producción.',
+          ],
+          tags: ['Angular', 'NestJS', 'MySQL', 'TypeORM'],
+        },
+      ],
+      note: 'También participé en el desarrollo del proyecto Metrika.',
+      educationTitle: 'Educación',
+      education: {
+        degree: 'Técnico Superior en Desarrollo de Software',
+        institution: 'Instituto Superior Arturo Umberto Illia',
+        period: 'Mar. 2022 – Nov. 2024',
+        status: 'Graduado',
+        details: [
+          'Formación en programación orientada a la web, redes, arquitectura de computadoras, ingeniería de software y más.',
+          'Tesis grupal basada en la gestión de la "Asociación Cordobesa de Remo".',
+        ],
+      },
+    },
     skills: {
       title: 'Habilidades',
+      qa: {
+        category: 'QA y Testing',
+        items: [
+          'Pruebas de carga y rendimiento',
+          'Detección temprana de bugs',
+          'Documentación de procesos',
+          'Arduino',
+          'Node-RED',
+        ],
+      },
     },
     projects: {
       title: 'Proyectos',
@@ -178,12 +277,13 @@ export const translations: Record<Language, LanguageContent> = {
     meta: {
       title: 'Lucas Gutierrez | Full Stack Web Developer',
       description:
-        "Lucas Gutierrez's portfolio, Full Stack web developer: projects built with Angular, NestJS, Node.js and React.",
+        "Lucas Gutierrez's portfolio, Full Stack developer with a QA background: Angular, TypeScript, NestJS and Node.js.",
     },
     header: {
       brand: 'Portfolio',
       nav: {
         about: 'About',
+        experience: 'Experience',
         skills: 'Skills',
         projects: 'Projects',
         contact: 'Contact',
@@ -207,11 +307,84 @@ export const translations: Record<Language, LanguageContent> = {
     about: {
       title: 'About me',
       photoAlt: 'Photo of Lucas Gutierrez',
+      facts: [
+        { label: 'Location', value: 'Villa Carlos Paz, Córdoba, Argentina' },
+        { label: 'English', value: 'Full professional proficiency' },
+        { label: 'Availability', value: 'Remote, hybrid or on-site (Villa Carlos Paz)' },
+        { label: 'Education', value: 'Higher Technician in Software Development (graduated)' },
+      ],
       paragraph:
         "I enjoy turning ideas into functional, well-designed digital solutions. As a web developer, I focus on building applications that are intuitive, efficient, and appealing to the user. Every project is a chance to improve and find the balance between creativity and technical performance. I enjoy taking on new challenges and learning technologies that bring real value to the projects I work on. My goal is simple: build solutions that fulfill their purpose effectively and are well executed. I want to keep learning from every project and keep growing, contributing to the development and evolution of this exciting area of technology.",
     },
+    experience: {
+      title: 'Experience',
+      items: [
+        {
+          role: 'QA Engineer – Telecom & Production',
+          company: 'HiQual',
+          period: 'Aug 2025 – Present',
+          location: 'Villa Carlos Paz, Córdoba · On-site',
+          bullets: [
+            'Validation and testing of new technologies applied to measurements in telecommunications infrastructure and production processes.',
+            'Load and performance testing in high-device-demand environments, detecting and fixing failures.',
+            'Process documentation to ensure scalability and traceability.',
+            'Working directly with development teams on early bug detection and optimization of operational workflows.',
+            'Contributing to data-filtering models and other models that sped up workloads.',
+          ],
+          tags: ['Python', 'Arduino', 'Node.js', 'Node-RED'],
+        },
+        {
+          role: 'Software Developer (Freelance)',
+          company: 'Self-employed · Ranchar',
+          period: 'Apr 2026',
+          location: 'Villa Carlos Paz, Córdoba · Remote',
+          bullets: [
+            "Gathered a local focacceria's needs and built its loyalty-card website.",
+            'Built with HTML, CSS and JS and a Firebase database, giving the client a data flow of its customers for advertising.',
+          ],
+          tags: ['HTML', 'CSS', 'JavaScript', 'Firebase'],
+        },
+        {
+          role: 'Team Lead – Full Stack Developer',
+          company: 'Independent project – Rowing Club App',
+          period: 'Mar 2024 – Nov 2024',
+          location: 'Villa Carlos Paz, Córdoba · Hybrid',
+          bullets: [
+            'Led a team of three developers to build a management web app for a local rowing club: users, payment history and equipment loans.',
+            'Team coordination and feature planning.',
+            'Full stack architecture with Angular (frontend) and NestJS (backend), with a relational MySQL database using TypeORM.',
+            'Separate flows for users and administrators, with validation and authentication.',
+            'Communication with the end client to validate requirements and deliver iterative progress.',
+            'Working demo completed; in negotiation with the client for its production launch.',
+          ],
+          tags: ['Angular', 'NestJS', 'MySQL', 'TypeORM'],
+        },
+      ],
+      note: 'I also took part in the development of the Metrika project.',
+      educationTitle: 'Education',
+      education: {
+        degree: 'Higher Technician in Software Development',
+        institution: 'Instituto Superior Arturo Umberto Illia',
+        period: 'Mar 2022 – Nov 2024',
+        status: 'Graduated',
+        details: [
+          'Studies in web-oriented programming, networks, computer architecture, software engineering and more.',
+          'Group thesis based on the management of the "Asociación Cordobesa de Remo".',
+        ],
+      },
+    },
     skills: {
       title: 'Skills',
+      qa: {
+        category: 'QA & Testing',
+        items: [
+          'Load & performance testing',
+          'Early bug detection',
+          'Process documentation',
+          'Arduino',
+          'Node-RED',
+        ],
+      },
     },
     projects: {
       title: 'Projects',
