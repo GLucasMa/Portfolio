@@ -22,14 +22,7 @@ const projectMeta = [
     github: 'https://github.com/GLucasMa/Patitas',
     demo: '',
     tags: ['Node.js', 'Angular', 'NestJS'],
-  },
-  {
-    media: '/calculadora.png',
-    type: 'image',
-    github: 'https://github.com/GLucasMa/Calculadora_tkinter',
-    demo: 'https://replit.com/@lucasgut3001/Calculadoratkinter',
-    tags: ['Python', 'Tkinter'],
-  },
+  }
 ] as const;
 
 const Projects = () => {
@@ -85,15 +78,17 @@ const Projects = () => {
                     <Github size={20} className="mr-1" />
                     {t.projects.codeLabel}
                   </a>
-                  <a
-                    href={project.demo}
-                    className="flex items-center text-gray-600 hover:text-gray-900"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <ExternalLink size={20} className="mr-1" />
-                    {t.projects.demoLabel}
-                  </a>
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      className="flex items-center text-gray-600 hover:text-gray-900"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLink size={20} className="mr-1" />
+                      {t.projects.demoLabel}
+                    </a>
+                  )}
                 </div>
                 {project.help && (
                   <p className="text-gray-500 text-sm mt-4">{project.help}</p>

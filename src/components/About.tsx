@@ -11,15 +11,15 @@ const About = () => {
           <div className="flex flex-col md:flex-row gap-8 items-center">
             <div className="w-full md:w-1/3">
               <img
-                src="yo.jpg"
-                alt="Profile"
+                src="/yo.jpg"
+                alt={t.about.photoAlt}
                 loading="lazy"
                 decoding="async"
                 className="rounded-full w-48 h-48 object-cover mx-auto"
               />
             </div>
             <div className="w-full md:w-2/3">
-              <p className="text-gray-600 text-about">
+              <p className="text-gray-600">
                 {t.about.paragraph}
               </p>
 

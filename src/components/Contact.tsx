@@ -1,33 +1,41 @@
 import { Mail, Phone, MapPin } from 'lucide-react';
 import emailjs from '@emailjs/browser';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+
+type SendStatus = 'idle' | 'sending' | 'success' | 'error';
 
 const Contact = () => {
   const formRef = useRef<HTMLFormElement | null>(null);
+  const [status, setStatus] = useState<SendStatus>('idle');
   const { t } = useLanguage();
 
-  const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
+  const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!formRef.current) return;
+    const form = formRef.current;
+    if (!form || status === 'sending') return;
+
+    // Honeypot: real users never see this field; bots tend to fill it in.
+    const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]');
+    if (honeypot?.value) {
+      form.reset();
+      setStatus('success');
+      return;
+    }
 
     // Agregar timestamp automáticamente al campo hidden "time"
-    const now = new Date().toLocaleString();
-    const timeInput = formRef.current.querySelector('input[name="time"]') as HTMLInputElement;
-    if (timeInput) timeInput.value = now;
+    const timeInput = form.querySelector<HTMLInputElement>('input[name="time"]');
+    if (timeInput) timeInput.value = new Date().toLocaleString();
 
-    emailjs
-      .sendForm('service_xc9ycdz', 'template_4xnrtut', formRef.current, '5eFWMauzBYWcn7_6e')
-      .then(
-        () => {
-          alert(t.contact.alerts.success);
-          formRef.current?.reset();
-        },
-        (error) => {
-          alert(t.contact.alerts.error);
-          console.error(error);
-        }
-      );
+    setStatus('sending');
+    try {
+      await emailjs.sendForm('service_xc9ycdz', 'template_4xnrtut', form, '5eFWMauzBYWcn7_6e');
+      form.reset();
+      setStatus('success');
+    } catch (error) {
+      console.error(error);
+      setStatus('error');
+    }
   };
 
   return (
@@ -40,15 +48,19 @@ const Contact = () => {
               <h3 className="text-xl font-semibold mb-4">{t.contact.infoTitle}</h3>
               <div className="space-y-4">
                 <div className="flex items-center">
-                  <Mail className="w-5 h-5 text-Teal mr-3" />
-                  <span className="text-gray-600">lucasgut3001@gmail.com</span>
+                  <Mail className="w-5 h-5 text-TealText mr-3" aria-hidden="true" />
+                  <a href="mailto:lucasgut3001@gmail.com" className="text-gray-600 hover:text-gray-900">
+                    lucasgut3001@gmail.com
+                  </a>
                 </div>
                 <div className="flex items-center">
-                  <Phone className="w-5 h-5 text-Teal mr-3" />
-                  <span className="text-gray-600">+54 9 (3541) 57-5357</span>
+                  <Phone className="w-5 h-5 text-TealText mr-3" aria-hidden="true" />
+                  <a href="tel:+5493541575357" className="text-gray-600 hover:text-gray-900">
+                    +54 9 (3541) 57-5357
+                  </a>
                 </div>
                 <div className="flex items-center">
-                  <MapPin className="w-5 h-5 text-Teal mr-3" />
+                  <MapPin className="w-5 h-5 text-TealText mr-3" aria-hidden="true" />
                   <span className="text-gray-600">{t.contact.location}</span>
                 </div>
               </div>
@@ -107,12 +119,32 @@ const Contact = () => {
                 {/* Campo oculto para agregar la hora automáticamente */}
                 <input type="hidden" name="time" />
 
+                {/* Honeypot anti-spam (invisible para personas) */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute left-[-9999px] h-0 w-0 opacity-0"
+                />
+
                 <button
                   type="submit"
-                  className="w-full bg-teal-600 text-white px-6 py-3 rounded-md hover:bg-teal-700 transition-colors"
+                  disabled={status === 'sending'}
+                  className="w-full bg-teal-700 text-white px-6 py-3 rounded-md hover:bg-teal-800 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                 >
-                  {t.contact.form.submit}
+                  {status === 'sending' ? t.contact.status.sending : t.contact.form.submit}
                 </button>
+
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={`text-sm ${status === 'error' ? 'text-red-700' : 'text-teal-800'}`}
+                >
+                  {status === 'success' && t.contact.status.success}
+                  {status === 'error' && t.contact.status.error}
+                </p>
               </form>
             </div>
           </div>

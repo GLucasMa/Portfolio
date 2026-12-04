@@ -21,12 +21,7 @@ const projectsEs: ProjectContent[] = [
     title: 'Patitas',
     description:
       'La aplicacion personal de mi emprendimiento "patitas", hecha con React, Node.js y MongoDB (aún en desarrollo)',
-  },
-  {
-    title: 'Calculadora',
-    description: 'De mis primeros proyectos, realizado en 2023, una calculadora hecha con Python / Tkinter',
-    help: 'Haz clic en "Demo" para acceder a la calculadora, la cual he subido a Replit. Una vez allí, solo presiona "Run" para ejecutar la aplicación y ver cómo funciona.',
-  },
+  }
 ];
 
 const projectsEn: ProjectContent[] = [
@@ -44,15 +39,14 @@ const projectsEn: ProjectContent[] = [
     title: 'Patitas',
     description:
       'The personal app for my venture "Patitas", built with React, Node.js and MongoDB (still under development)',
-  },
-  {
-    title: 'Calculator',
-    description: "One of my earliest projects, built in 2023 — a calculator made with Python / Tkinter",
-    help: 'Click "Demo" to open the calculator, which I uploaded to Replit. Once there, just press "Run" to launch the app and see how it works.',
-  },
+  }
 ];
 
 export interface LanguageContent {
+  meta: {
+    title: string;
+    description: string;
+  };
   header: {
     brand: string;
     nav: {
@@ -60,6 +54,13 @@ export interface LanguageContent {
       skills: string;
       projects: string;
       contact: string;
+    };
+    aria: {
+      github: string;
+      linkedin: string;
+      email: string;
+      openMenu: string;
+      closeMenu: string;
     };
   };
   hero: {
@@ -72,6 +73,7 @@ export interface LanguageContent {
   };
   about: {
     title: string;
+    photoAlt: string;
     paragraph: string;
   };
   skills: {
@@ -94,7 +96,8 @@ export interface LanguageContent {
       message: string;
       submit: string;
     };
-    alerts: {
+    status: {
+      sending: string;
       success: string;
       error: string;
     };
@@ -106,6 +109,11 @@ export interface LanguageContent {
 
 export const translations: Record<Language, LanguageContent> = {
   es: {
+    meta: {
+      title: 'Lucas Gutierrez | Desarrollador Web Full Stack',
+      description:
+        'Portfolio de Lucas Gutierrez, desarrollador web Full Stack: proyectos con Angular, NestJS, Node.js y React.',
+    },
     header: {
       brand: 'Portfolio',
       nav: {
@@ -113,6 +121,13 @@ export const translations: Record<Language, LanguageContent> = {
         skills: 'Habilidades',
         projects: 'Proyectos',
         contact: 'Contacto',
+      },
+      aria: {
+        github: 'GitHub',
+        linkedin: 'LinkedIn',
+        email: 'Enviar un email',
+        openMenu: 'Abrir menú',
+        closeMenu: 'Cerrar menú',
       },
     },
     hero: {
@@ -125,6 +140,7 @@ export const translations: Record<Language, LanguageContent> = {
     },
     about: {
       title: 'Sobre mí',
+      photoAlt: 'Foto de Lucas Gutierrez',
       paragraph:
         'Me gusta transformar ideas en soluciones digitales funcionales y bien diseñadas. Como desarrollador web, me enfoco en crear aplicaciones que sean intuitivas, eficientes y atractivas para el usuario. Cada proyecto es una oportunidad para mejorar y encontrar el equilibrio entre creatividad y rendimiento técnico. Disfruto enfrentar nuevos retos y aprender tecnologías que aporten valor real a los proyectos en los que participo. Mi objetivo es simple: desarrollar soluciones que cumplan su propósito de manera efectiva y bien ejecutada. Deseo aprender de cada proyecto y seguir creciendo, contribuyendo al desarrollo y evolución de esta apasionante área de la tecnología.',
     },
@@ -148,9 +164,10 @@ export const translations: Record<Language, LanguageContent> = {
         message: 'Mensaje',
         submit: 'Enviar Mensaje',
       },
-      alerts: {
-        success: 'Mensaje enviado correctamente!',
-        error: 'Ocurrió un error al enviar el mensaje.',
+      status: {
+        sending: 'Enviando...',
+        success: '¡Mensaje enviado correctamente!',
+        error: 'Ocurrió un error al enviar el mensaje. Probá de nuevo o escribime por email.',
       },
     },
     footer: {
@@ -158,6 +175,11 @@ export const translations: Record<Language, LanguageContent> = {
     },
   },
   en: {
+    meta: {
+      title: 'Lucas Gutierrez | Full Stack Web Developer',
+      description:
+        "Lucas Gutierrez's portfolio, Full Stack web developer: projects built with Angular, NestJS, Node.js and React.",
+    },
     header: {
       brand: 'Portfolio',
       nav: {
@@ -165,6 +187,13 @@ export const translations: Record<Language, LanguageContent> = {
         skills: 'Skills',
         projects: 'Projects',
         contact: 'Contact',
+      },
+      aria: {
+        github: 'GitHub',
+        linkedin: 'LinkedIn',
+        email: 'Send an email',
+        openMenu: 'Open menu',
+        closeMenu: 'Close menu',
       },
     },
     hero: {
@@ -177,6 +206,7 @@ export const translations: Record<Language, LanguageContent> = {
     },
     about: {
       title: 'About me',
+      photoAlt: 'Photo of Lucas Gutierrez',
       paragraph:
         "I enjoy turning ideas into functional, well-designed digital solutions. As a web developer, I focus on building applications that are intuitive, efficient, and appealing to the user. Every project is a chance to improve and find the balance between creativity and technical performance. I enjoy taking on new challenges and learning technologies that bring real value to the projects I work on. My goal is simple: build solutions that fulfill their purpose effectively and are well executed. I want to keep learning from every project and keep growing, contributing to the development and evolution of this exciting area of technology.",
     },
@@ -200,9 +230,10 @@ export const translations: Record<Language, LanguageContent> = {
         message: 'Message',
         submit: 'Send Message',
       },
-      alerts: {
+      status: {
+        sending: 'Sending...',
         success: 'Message sent successfully!',
-        error: 'An error occurred while sending the message.',
+        error: 'An error occurred while sending the message. Please try again or email me directly.',
       },
     },
     footer: {
